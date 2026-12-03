@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1456a0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Online Course Enrollment</h2>
+
+    <form method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Student Name">
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address">
+
+        <select name="course">
+            <option value="">Select Course</option>
+
+            {% for course, fee in courses.items() %}
+            <option value="{{ course }}">
+                {{ course }} - Rs.{{ fee }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="text"
+               name="coupon"
+               placeholder="Coupon Code (SAVE10)">
+
+        <button type="submit">Enroll Now</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <div class="success">
+
+            <h3>Enrollment Details</h3>
+
+            <p>Name: {{ result.name }}</p>
+            <p>Email: {{ result.email }}</p>
+            <p>Course: {{ result.course }}</p>
+            <p>Original Fee: Rs.{{ result.fee }}</p>
+            <p>Discount: Rs.{{ result.discount }}</p>
+
+            <h3>
+                Final Amount: Rs.{{ result.final_amount }}
+            </h3>
+
+            <p>Enrollment request submitted successfully!</p>
+
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
